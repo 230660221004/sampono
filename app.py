@@ -117,34 +117,10 @@ st.markdown("""
         color: #334155;
     }
 
-    /* Styling tombol navigasi sidebar */
-    [data-testid="stSidebar"] div.stButton > button {
-        justify-content: flex-start !important;
-        text-align: left !important;
-        border-radius: 10px !important;
-        padding: 10px 14px !important;
-        font-size: 14px !important;
-        box-shadow: none !important;
-        transition: all 0.15s ease;
-    }
-
-    [data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
-        background: transparent !important;
-        border: none !important;
-        color: #475569 !important;
-        font-weight: 500 !important;
-    }
-
-    [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
-        background: #F1F5F9 !important;
-        color: #0F172A !important;
-    }
-
-    [data-testid="stSidebar"] div.stButton > button[kind="primary"] {
-        background: #EEF2F6 !important;
-        border: none !important;
-        color: #0F172A !important;
-        font-weight: 600 !important;
+    [data-testid="stSidebar"] .stRadio label {
+        padding: 6px 4px;
+        font-size: 14px;
+        font-weight: 500;
     }
 
     /* Tipografi */
@@ -269,6 +245,20 @@ st.markdown("""
         font-weight: 700;
     }
 
+    div.stButton > button {
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-weight: 500;
+        font-size: 13px;
+    }
+
+    div.stButton > button:hover {
+        border-color: #CBD5E1;
+        background: #F8FAFC;
+    }
+
     div[data-baseweb="select"] > div {
         background: #FFFFFF;
         border-color: #E2E8F0;
@@ -288,7 +278,7 @@ st.markdown("""
 
 
 # ============================================================
-# 3. KONSTANTA DAN KAMUS DATA
+# 3. KONSTANTA
 # ============================================================
 
 HARI = [
@@ -341,64 +331,7 @@ HAL = [
     "☰  Produk",
     "◷  Waktu & Distribusi",
     "⌖  Cikarang vs Cimahi",
-    "▤  Kamus & Rekonsiliasi",
 ]
-
-KAMUS = pd.DataFrame([
-    [
-        "Total Pendapatan",
-        "Nilai penjualan setelah diskon",
-        "SUM(total_bayar)",
-        "total_bayar",
-        "Rupiah",
-        "Nilai kosong diabaikan",
-        "Anggota 1"
-    ],
-    [
-        "Total Unit Terjual",
-        "Jumlah produk terjual",
-        "SUM(jumlah_unit)",
-        "jumlah_unit",
-        "Unit",
-        "Nilai kosong diabaikan",
-        "Anggota 2"
-    ],
-    [
-        "Jumlah Transaksi",
-        "Jumlah transaksi unik",
-        "COUNT DISTINCT(id_transaksi)",
-        "id_transaksi",
-        "Transaksi",
-        "ID kosong tidak dihitung",
-        "Anggota 3"
-    ],
-    [
-        "Rata-rata Nilai Transaksi",
-        "Pendapatan per transaksi",
-        "Total Pendapatan / Jumlah Transaksi",
-        "total_bayar, id_transaksi",
-        "Rp/transaksi",
-        "Transaksi nol menghasilkan kosong",
-        "Anggota 4"
-    ],
-    [
-        "Total Harian Cimahi",
-        "Pendapatan harian dari buku catatan",
-        "Nilai harian yang tercatat",
-        "total_harian",
-        "Rupiah",
-        "Hari kosong tidak dihitung nol",
-        "Anggota 5"
-    ],
-], columns=[
-    "Metrik",
-    "Definisi bisnis",
-    "Rumus",
-    "Sumber kolom",
-    "Satuan",
-    "Perlakuan nilai hilang",
-    "Pemilik"
-])
 
 
 # ============================================================
@@ -938,22 +871,18 @@ if b_cmh is not None:
 
 
 # ============================================================
-# 10. NAVIGASI DAN FILTER GLOBAL (MENGGUNAKAN ST.BUTTON)
+# 10. NAVIGASI DAN FILTER GLOBAL (RADIO SIDEBAR)
 # ============================================================
 
 if "halaman" not in st.session_state:
     st.session_state["halaman"] = HAL[0]
 
-for item in HAL:
-    aktif = st.session_state["halaman"] == item
-    if st.sidebar.button(
-        item,
-        key=f"nav_{item}",
-        use_container_width=True,
-        type="primary" if aktif else "secondary"
-    ):
-        st.session_state["halaman"] = item
-        st.rerun()
+st.sidebar.radio(
+    "Pilih halaman",
+    HAL,
+    key="halaman",
+    label_visibility="collapsed"
+)
 
 st.sidebar.markdown("---")
 st.sidebar.markdown(
