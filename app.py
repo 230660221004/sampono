@@ -1,22 +1,11 @@
-```python
-# ============================================================
-# DASHBOARD PENJUALAN SAMPONO
-# Modern Dark Analytics | Streamlit
-# Versi final: validasi, visualisasi, rekonsiliasi, dan UX
-# ============================================================
-
-import io
-import os
-import re
+import io, os
 from datetime import datetime
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import streamlit as st
-
 from matplotlib import font_manager as fm
 from matplotlib.ticker import FuncFormatter
+import streamlit as st
 
 
 # ============================================================
