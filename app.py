@@ -19,23 +19,27 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Palet Modern Dark
-NAVY = "#101827"
-PANEL = "#182438"
-PANEL_2 = "#202F45"
-BIRU = "#60A5FA"
-JINGGA = "#F59E0B"
-HIJAU = "#34D399"
-MERAH = "#FB7185"
-PUTIH = "#F1F5F9"
-ABU = "#94A3B8"
-GRID = "#34445B"
+# Palet Modern Light (Clean SaaS Style)
+BG_MAIN = "#FFFFFF"
+BG_SIDEBAR = "#F8FAFC"
+CARD_BG = "#FFFFFF"
+BORDER = "#E2E8F0"
+TEXT_MAIN = "#0F172A"
+TEXT_MUTED = "#64748B"
+
+MINT = "#34D399"
+MINT_DARK = "#10B981"
+PURPLE = "#8B5CF6"
+CORAL = "#F87171"
+AMBER = "#FBBF24"
+BLUE_SOFT = "#93C5FD"
+GRID = "#F1F5F9"
 
 PETA_WARNA = {
-    "Baccarat": JINGGA,
-    "Dior Sauvage": BIRU,
-    "Afnan 9pm Rebel": "#A78BFA",
-    "Desire Blue": "#38BDF8",
+    "Baccarat": MINT,
+    "Dior Sauvage": PURPLE,
+    "Afnan 9pm Rebel": CORAL,
+    "Desire Blue": AMBER,
 }
 
 FONT = next(
@@ -49,173 +53,247 @@ FONT = next(
 
 plt.rcParams.update({
     "font.family": FONT,
-    "figure.facecolor": NAVY,
-    "axes.facecolor": PANEL,
-    "axes.edgecolor": GRID,
-    "axes.labelcolor": ABU,
-    "axes.titlecolor": PUTIH,
-    "xtick.color": ABU,
-    "ytick.color": ABU,
-    "text.color": PUTIH,
+    "figure.facecolor": CARD_BG,
+    "axes.facecolor": CARD_BG,
+    "axes.edgecolor": BORDER,
+    "axes.labelcolor": TEXT_MUTED,
+    "axes.titlecolor": TEXT_MAIN,
+    "xtick.color": TEXT_MUTED,
+    "ytick.color": TEXT_MUTED,
+    "text.color": TEXT_MAIN,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.spines.left": False,
+    "axes.spines.bottom": True,
     "axes.grid": True,
+    "axes.grid.axis": "y",
     "axes.axisbelow": True,
     "grid.color": GRID,
-    "grid.linewidth": 0.65,
-    "savefig.facecolor": NAVY,
+    "grid.linewidth": 1.0,
+    "savefig.facecolor": CARD_BG,
 })
 
+
 # ============================================================
-# 2. CUSTOM CSS - MODERN DARK
+# 2. CUSTOM CSS - MODERN LIGHT SAAS
 # ============================================================
 
 st.markdown("""
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     .stApp {
-        background: #101827;
-        color: #F1F5F9;
+        background-color: #FFFFFF;
+        color: #0F172A;
     }
 
     [data-testid="stHeader"] {
-        background: rgba(16, 24, 39, 0.95);
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid #F1F5F9;
     }
 
+    /* Sidebar */
     [data-testid="stSidebar"] {
-        background: #111D30;
-        border-right: 1px solid #34445B;
+        background-color: #F8FAFC;
+        border-right: 1px solid #E2E8F0;
     }
 
     [data-testid="stSidebar"] * {
-        color: #E2E8F0;
+        color: #334155;
     }
 
-    [data-testid="stSidebar"] .stRadio label {
-        padding: 7px 4px;
+    /* Sembunyikan lingkaran radio button di sidebar */
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
+        display: none;
     }
 
-    h1, h2, h3 {
-        color: #F8FAFC !important;
-        letter-spacing: -0.5px;
+    /* Menu Sidebar Clean Pill */
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
+        background: transparent;
+        border-radius: 10px;
+        padding: 10px 14px !important;
+        margin-bottom: 4px;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 500;
+        color: #475569 !important;
+        transition: all 0.15s ease;
     }
 
-    p, label, span {
-        color: #CBD5E1;
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
+        background: #F1F5F9;
+        color: #0F172A !important;
     }
 
-    [data-testid="stMetric"] {
-        background: #182438;
-        border: 1px solid #34445B;
-        padding: 19px 20px;
-        border-radius: 13px;
-        min-height: 120px;
-    }
-
-    [data-testid="stMetricLabel"] {
-        color: #94A3B8 !important;
-        font-size: 13px;
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+        background: #EEF2F6;
+        color: #0F172A !important;
         font-weight: 600;
     }
 
-    [data-testid="stMetricValue"] {
-        color: #F8FAFC !important;
-        font-size: 25px;
+    /* Tipografi */
+    h1, h2, h3, h4 {
+        color: #0F172A !important;
+        letter-spacing: -0.4px;
+    }
+
+    .greeting-title {
+        font-size: 26px;
         font-weight: 700;
+        color: #0F172A;
+        margin-bottom: 2px;
+        letter-spacing: -0.5px;
     }
 
-    [data-testid="stMetricDelta"] {
-        font-size: 12px;
+    .greeting-sub {
+        font-size: 14px;
+        color: #64748B;
+        margin-bottom: 22px;
     }
 
-    [data-testid="stDataFrame"],
-    [data-testid="stTable"] {
-        border: 1px solid #34445B;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    [data-testid="stPlotlyChart"],
-    [data-testid="stImage"] {
-        border-radius: 12px;
-    }
-
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-        max-width: 1500px;
-    }
-
-    .section-card {
-        background: #182438;
-        border: 1px solid #34445B;
-        border-radius: 13px;
+    /* Kartu KPI ala Finallio */
+    .kpi-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
         padding: 18px 20px;
-        margin-bottom: 15px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        height: 100%;
     }
 
-    .section-label {
-        color: #94A3B8;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
-
-    .main-heading {
-        font-size: 29px;
-        font-weight: 750;
-        color: #F8FAFC;
-        margin-bottom: 4px;
-    }
-
-    .sub-heading {
+    .kpi-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         font-size: 13px;
-        color: #94A3B8;
-        margin-bottom: 20px;
+        font-weight: 500;
+        color: #475569;
+        margin-bottom: 10px;
     }
 
-    .status-pill {
-        display: inline-block;
-        background: #173C39;
-        color: #6EE7B7;
-        padding: 5px 11px;
-        border-radius: 20px;
+    .kpi-info-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1px solid #CBD5E1;
+        color: #94A3B8;
+        font-size: 10px;
+    }
+
+    .kpi-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0F172A;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+    }
+
+    .kpi-footer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #64748B;
+    }
+
+    .badge-up {
+        background: #DCFCE7;
+        color: #15803D;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-weight: 600;
         font-size: 11px;
+    }
+
+    .badge-neutral {
+        background: #F1F5F9;
+        color: #475569;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 11px;
+    }
+
+    /* Section Card / Chart Wrapper */
+    .chart-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin-top: 16px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    }
+
+    .top-bar-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        color: #475569;
+        margin-bottom: 16px;
+    }
+
+    /* Streamlit native components override */
+    [data-testid="stMetric"] {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        padding: 18px 20px;
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #475569 !important;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #0F172A !important;
+        font-size: 24px;
         font-weight: 700;
     }
 
     div.stButton > button {
-        border-radius: 9px;
-        border: 1px solid #34445B;
-        background: #202F45;
-        color: #F1F5F9;
-        font-weight: 600;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-weight: 500;
+        font-size: 13px;
     }
 
     div.stButton > button:hover {
-        border-color: #60A5FA;
-        color: #60A5FA;
-    }
-
-    div.stDownloadButton > button {
-        background: #2563EB;
-        color: white;
-        border-radius: 9px;
-        border: none;
+        border-color: #CBD5E1;
+        background: #F8FAFC;
     }
 
     div[data-baseweb="select"] > div {
-        background: #202F45;
-        border-color: #34445B;
-    }
-
-    [data-testid="stAlert"] {
+        background: #FFFFFF;
+        border-color: #E2E8F0;
         border-radius: 10px;
     }
 
+    .block-container {
+        padding-top: 1.8rem;
+        padding-bottom: 3rem;
+        max-width: 1440px;
+    }
+
     hr {
-        border-color: #34445B;
+        border-color: #F1F5F9;
+        margin: 1.2rem 0;
     }
 
     footer {
@@ -275,11 +353,11 @@ DEF_CMH = [
 ]
 
 HAL = [
-    "1. Ringkasan",
-    "2. Produk",
-    "3. Waktu & Distribusi",
-    "4. Lokasi (Cikarang vs Cimahi)",
-    "5. Kamus & Uji Rekonsiliasi",
+    "⊞  Overview",
+    "☰  Produk",
+    "◷  Waktu & Distribusi",
+    "⌖  Cikarang vs Cimahi",
+    "▤  Kamus & Rekonsiliasi",
 ]
 
 KAMUS = pd.DataFrame([
@@ -356,6 +434,10 @@ def rp(v):
 
 
 def rbfmt(v, _):
+    if v >= 1_000_000:
+        return f"{v/1_000_000:.0f}Jt"
+    if v >= 1_000:
+        return f"{v/1_000:.0f}K"
     return rb(v)
 
 
@@ -367,10 +449,10 @@ def judul(ax, t, subtitle=None):
     ax.set_title(
         t,
         loc="left",
-        fontsize=13,
+        fontsize=14,
         fontweight="bold",
-        color=PUTIH,
-        pad=22 if subtitle else 10
+        color=TEXT_MAIN,
+        pad=24 if subtitle else 12
     )
 
     if subtitle:
@@ -379,8 +461,8 @@ def judul(ax, t, subtitle=None):
             1.035,
             subtitle,
             transform=ax.transAxes,
-            fontsize=9,
-            color=ABU
+            fontsize=9.5,
+            color=TEXT_MUTED
         )
 
 
@@ -392,7 +474,7 @@ def tampil(fig):
 
 def tidak_ada_data(ax, pesan=None):
     ax.clear()
-    ax.set_facecolor(PANEL)
+    ax.set_facecolor(CARD_BG)
     ax.axis("off")
 
     ax.text(
@@ -402,33 +484,18 @@ def tidak_ada_data(ax, pesan=None):
         ha="center",
         va="center",
         fontsize=11,
-        color=ABU,
+        color=TEXT_MUTED,
         transform=ax.transAxes
     )
 
 
-def periode_tidak_lengkap(tanggal):
-    if pd.isna(tanggal):
-        return False
-
-    return tanggal.date() < (
-        tanggal + pd.offsets.MonthEnd(0)
-    ).date()
-
-
 def baca_csv(isi):
-    """Membaca CSV dengan beberapa encoding umum."""
     error = None
-
     for encoding in ["utf-8-sig", "utf-8", "latin-1"]:
         try:
-            return pd.read_csv(
-                io.BytesIO(isi),
-                encoding=encoding
-            )
+            return pd.read_csv(io.BytesIO(isi), encoding=encoding)
         except Exception as e:
             error = e
-
     raise ValueError(f"CSV tidak dapat dibaca: {error}")
 
 
@@ -438,111 +505,40 @@ def baca_csv(isi):
 
 @st.cache_data(show_spinner=False)
 def bersihkan_cikarang(isi: bytes):
-
     raw = baca_csv(isi)
-
     raw.columns = raw.columns.astype(str).str.strip()
 
     kurang = WAJIB - set(raw.columns)
-
     if kurang:
-        raise ValueError(
-            f"Kolom wajib belum tersedia: {sorted(kurang)}"
-        )
+        raise ValueError(f"Kolom wajib belum tersedia: {sorted(kurang)}")
 
     d = raw.copy()
+    d["id_transaksi"] = d["id_transaksi"].astype("string").str.strip().replace("", pd.NA)
+    d["tanggal"] = pd.to_datetime(d["tanggal"], errors="coerce")
 
-    # ID transaksi
-    d["id_transaksi"] = (
-        d["id_transaksi"]
-        .astype("string")
-        .str.strip()
-        .replace("", pd.NA)
-    )
+    for c in ["jumlah_unit", "harga_satuan", "diskon_persen", "total_bayar"]:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
 
-    # Tanggal
-    d["tanggal"] = pd.to_datetime(
-        d["tanggal"],
-        errors="coerce"
-    )
+    for c in ["varian", "hari", "bulan", "gender", "metode_bayar"]:
+        d[c] = d[c].astype("string").str.strip()
 
-    # Numerik
-    kolom_angka = [
-        "jumlah_unit",
-        "harga_satuan",
-        "diskon_persen",
-        "total_bayar"
-    ]
+    d["jenis_pelanggan"] = d["jenis_pelanggan"].fillna("Tidak Diketahui").astype(str).str.strip()
 
-    for c in kolom_angka:
-        d[c] = pd.to_numeric(
-            d[c],
-            errors="coerce"
-        )
-
-    # Kategori
-    kolom_kategori = [
-        "varian",
-        "hari",
-        "bulan",
-        "gender",
-        "metode_bayar"
-    ]
-
-    for c in kolom_kategori:
-        d[c] = (
-            d[c]
-            .astype("string")
-            .str.strip()
-        )
-
-    d["jenis_pelanggan"] = (
-        d["jenis_pelanggan"]
-        .fillna("Tidak Diketahui")
-        .astype(str)
-        .str.strip()
-    )
-
-    # Validasi jam menggunakan regex.
-    # Jam yang tidak valid tidak menyebabkan aplikasi crash.
     jam = d["jam"].astype("string").str.strip()
-
-    cocok = jam.str.extract(
-        r"^(\d{1,2}):(\d{2})(?::\d{2})?$"
-    )
-
-    jam_num = pd.to_numeric(
-        cocok[0],
-        errors="coerce"
-    )
-
-    menit_num = pd.to_numeric(
-        cocok[1],
-        errors="coerce"
-    )
-
-    valid_jam = (
-        jam_num.between(0, 23)
-        & menit_num.between(0, 59)
-    )
-
+    cocok = jam.str.extract(r"^(\d{1,2}):(\d{2})(?::\d{2})?$")
+    jam_num = pd.to_numeric(cocok[0], errors="coerce")
+    menit_num = pd.to_numeric(cocok[1], errors="coerce")
+    valid_jam = jam_num.between(0, 23) & menit_num.between(0, 59)
     d["jam_int"] = jam_num.where(valid_jam)
 
-    # Bulan dihitung dari tanggal sebagai sumber kebenaran.
-    # Nama bulan yang salah diperbaiki otomatis.
     d["bulan"] = pd.Categorical(
-        d["tanggal"].dt.month.map(
-            dict(enumerate(BULAN, start=1))
-        ),
+        d["tanggal"].dt.month.map(dict(enumerate(BULAN, start=1))),
         categories=BULAN,
         ordered=True
     )
 
-    # Hari juga mengikuti tanggal.
     d["hari"] = pd.Categorical(
-        d["tanggal"].dt.dayofweek.map(
-            dict(enumerate(HARI))
-        ),
+        d["tanggal"].dt.dayofweek.map(dict(enumerate(HARI))),
         categories=HARI,
         ordered=True
     )
@@ -552,33 +548,17 @@ def bersihkan_cikarang(isi: bytes):
 
 @st.cache_data(show_spinner=False)
 def bersihkan_cimahi(isi: bytes):
-
     c = baca_csv(isi)
-
     c.columns = c.columns.astype(str).str.strip()
 
     wajib = {"tanggal", "total_harian"}
-
     kurang = wajib - set(c.columns)
-
     if kurang:
-        raise ValueError(
-            f"Kolom wajib Cimahi belum tersedia: {sorted(kurang)}"
-        )
+        raise ValueError(f"Kolom wajib Cimahi belum tersedia: {sorted(kurang)}")
 
-    c["tanggal"] = pd.to_datetime(
-        c["tanggal"],
-        errors="coerce"
-    )
-
-    c["total_harian"] = pd.to_numeric(
-        c["total_harian"],
-        errors="coerce"
-    )
-
-    c["bulan"] = c["tanggal"].dt.month.map(
-        BULAN_CMH
-    )
+    c["tanggal"] = pd.to_datetime(c["tanggal"], errors="coerce")
+    c["total_harian"] = pd.to_numeric(c["total_harian"], errors="coerce")
+    c["bulan"] = c["tanggal"].dt.month.map(BULAN_CMH)
 
     if "catatan_keraguan" not in c.columns:
         c["catatan_keraguan"] = np.nan
@@ -587,47 +567,32 @@ def bersihkan_cimahi(isi: bytes):
 
 
 def baca_sumber(unggahan, default):
-
     if unggahan is not None:
         return unggahan.getvalue()
 
-    daftar = (
-        [default]
-        if isinstance(default, str)
-        else default
-    )
-
+    daftar = [default] if isinstance(default, str) else default
     for p in daftar:
         if os.path.exists(p):
             with open(p, "rb") as f:
                 return f.read()
-
     return None
 
 
 # ============================================================
-# 6. METRIK UTAMA - SINGLE SOURCE OF TRUTH
+# 6. METRIK UTAMA
 # ============================================================
 
 def ukuran(d):
-
     pendapatan = d["total_bayar"].sum(min_count=1)
-
     if pd.isna(pendapatan):
         pendapatan = 0
 
     unit = d["jumlah_unit"].sum(min_count=1)
-
     if pd.isna(unit):
         unit = 0
 
     transaksi = d["id_transaksi"].nunique()
-
-    rata = (
-        pendapatan / transaksi
-        if transaksi > 0
-        else np.nan
-    )
+    rata = pendapatan / transaksi if transaksi > 0 else np.nan
 
     return {
         "Total Pendapatan": pendapatan,
@@ -638,11 +603,11 @@ def ukuran(d):
 
 
 # ============================================================
-# 7. FUNGSI GRAFIK
+# 7. FUNGSI GRAFIK (CLEAN SAAS STYLE)
 # ============================================================
 
-def g_tren(d, ax):
-
+def g_tren_bar(d, ax):
+    """Grafik batang bulanan dengan gaya kapsul mint seperti Finallio."""
     b = (
         d.groupby("bulan", observed=True)["total_bayar"]
         .sum()
@@ -654,61 +619,100 @@ def g_tren(d, ax):
         tidak_ada_data(ax)
         return b
 
-    ax.plot(
-        b.index.astype(str),
+    x = np.arange(len(b))
+    bars = ax.bar(
+        x,
         b.values,
-        color=BIRU,
-        lw=2.8,
-        marker="o",
-        markersize=6
+        color=MINT,
+        width=0.45,
+        edgecolor="none",
+        zorder=3
     )
 
-    tmax = b.idxmax()
-    tmin = b.idxmin()
+    # Highlight bulan tertinggi dengan ungu/aksen
+    idx_max = int(np.argmax(b.values))
+    bars[idx_max].set_color(MINT_DARK)
 
-    ax.scatter(
-        [str(tmax)],
-        [b[tmax]],
-        color=JINGGA,
-        zorder=5,
-        s=75
-    )
-
-    ax.annotate(
-        f"Tertinggi: {tmax}\n{rp(b[tmax])}",
-        (str(tmax), b[tmax]),
-        xytext=(8, 12),
-        textcoords="offset points",
-        fontsize=9,
-        color=JINGGA,
-        fontweight="bold"
-    )
-
-    if len(b) > 1:
-        ax.annotate(
-            f"Terendah: {tmin}",
-            (str(tmin), b[tmin]),
-            xytext=(-15, -22),
-            textcoords="offset points",
-            fontsize=9,
-            color=ABU
+    for i, (bar, v) in enumerate(zip(bars, b.values)):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + max(b.max() * 0.02, 1),
+            rbfmt(v, None),
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            fontweight="600",
+            color=TEXT_MAIN if i == idx_max else TEXT_MUTED
         )
 
+    ax.set_xticks(x)
+    ax.set_xticklabels(b.index.astype(str), fontsize=9.5)
     ax.yaxis.set_major_formatter(rupiah_formatter())
-    ax.set_ylabel("Pendapatan (Rp)")
-    ax.set_ylim(bottom=0, top=max(b.max() * 1.30, 1))
+    ax.set_ylim(bottom=0, top=max(b.max() * 1.22, 1))
+    ax.spines["bottom"].set_color(BORDER)
 
     judul(
         ax,
-        "Tren Pendapatan Bulanan",
-        "Cikarang · Januari–Agustus 2026"
+        "Pendapatan Bulanan",
+        "Performa penjualan Cikarang · Januari–Agustus 2026"
     )
-
     return b
 
 
-def g_batang(d, ax, metrik="total_bayar"):
+def g_donut_varian(d, ax):
+    """Grafik Donut breakdown produk ala Expense Breakdown di Finallio."""
+    s = (
+        d.groupby("varian", observed=True)["total_bayar"]
+        .sum()
+        .sort_values(ascending=False)
+        .dropna()
+    )
 
+    if s.empty:
+        tidak_ada_data(ax)
+        return s
+
+    warna = [PETA_WARNA.get(v, BLUE_SOFT) for v in s.index]
+    total = s.sum()
+
+    wedges, _ = ax.pie(
+        s.values,
+        colors=warna,
+        startangle=90,
+        counterclock=False,
+        wedgeprops=dict(width=0.38, edgecolor=CARD_BG, linewidth=2.5)
+    )
+
+    ax.text(
+        0, 0.06, "Total",
+        ha="center", va="center",
+        fontsize=9, color=TEXT_MUTED
+    )
+    ax.text(
+        0, -0.12, rbfmt(total, None),
+        ha="center", va="center",
+        fontsize=12, fontweight="bold", color=TEXT_MAIN
+    )
+
+    legend_labels = [
+        f"{idx}  ({val/total*100:.0f}%)"
+        for idx, val in zip(s.index, s.values)
+    ]
+    ax.legend(
+        wedges,
+        legend_labels,
+        loc="center left",
+        bbox_to_anchor=(0.95, 0.5),
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=TEXT_MAIN
+    )
+
+    judul(ax, "Kontribusi Varian", "Proporsi pendapatan per produk")
+    return s
+
+
+def g_batang(d, ax, metrik="total_bayar"):
     s = (
         d.groupby("varian", observed=True)[metrik]
         .sum()
@@ -720,20 +724,17 @@ def g_batang(d, ax, metrik="total_bayar"):
         tidak_ada_data(ax)
         return s
 
-    warna = [
-        PETA_WARNA.get(v, ABU)
-        for v in s.index
-    ]
+    warna = [PETA_WARNA.get(v, BLUE_SOFT) for v in s.index]
 
     bars = ax.bar(
         s.index.astype(str),
         s.values,
         color=warna,
-        width=0.58,
+        width=0.45,
         edgecolor="none"
     )
 
-    offset = max(s.max() * 0.015, 0.1)
+    offset = max(s.max() * 0.018, 0.1)
 
     for bar, v in zip(bars, s.values):
         ax.text(
@@ -744,7 +745,7 @@ def g_batang(d, ax, metrik="total_bayar"):
             va="bottom",
             fontsize=9,
             fontweight="bold",
-            color=PUTIH
+            color=TEXT_MAIN
         )
 
     if metrik == "total_bayar":
@@ -755,55 +756,37 @@ def g_batang(d, ax, metrik="total_bayar"):
         ax.set_ylabel("Jumlah Unit")
         nama = "unit terjual"
 
-    ax.grid(axis="x", visible=False)
-    ax.tick_params(axis="x", rotation=15)
+    ax.spines["bottom"].set_color(BORDER)
 
     judul(
         ax,
         f"Perbandingan Varian berdasarkan {nama.title()}",
         "Performa setiap varian produk"
     )
-
     return s
 
 
 def g_hist(d, ax):
-
     data = d["total_bayar"].dropna()
-
     if data.empty:
         tidak_ada_data(ax)
         return
 
     p99 = data.quantile(0.99)
-
     clipped = data.clip(upper=p99)
 
     ax.hist(
         clipped,
         bins=20,
-        color=BIRU,
-        edgecolor=PANEL,
+        color=PURPLE,
+        edgecolor=CARD_BG,
         alpha=0.9
     )
 
-    n = int((data > p99).sum())
-
-    if n:
-        ax.text(
-            0.98,
-            0.92,
-            f"{n} transaksi > {rp(p99)}\n"
-            "digabung di batas atas histogram",
-            transform=ax.transAxes,
-            ha="right",
-            fontsize=9,
-            color=JINGGA
-        )
-
     ax.xaxis.set_major_formatter(rupiah_formatter())
     ax.set_xlabel("Total Bayar per Transaksi (Rp)")
-    ax.set_ylabel("Jumlah Baris")
+    ax.set_ylabel("Jumlah Transaksi")
+    ax.spines["bottom"].set_color(BORDER)
 
     judul(
         ax,
@@ -813,16 +796,9 @@ def g_hist(d, ax):
 
 
 def g_heat(d, ax):
-
-    data = d.dropna(
-        subset=["hari", "jam_int", "id_transaksi"]
-    )
-
+    data = d.dropna(subset=["hari", "jam_int", "id_transaksi"])
     if data.empty:
-        tidak_ada_data(
-            ax,
-            "Tidak ada data jam dan hari yang valid."
-        )
+        tidak_ada_data(ax, "Tidak ada data jam dan hari yang valid.")
         return
 
     p = data.pivot_table(
@@ -836,109 +812,96 @@ def g_heat(d, ax):
     p = (
         p.reindex(HARI)
         .fillna(0)
-        .reindex(
-            columns=range(24),
-            fill_value=0
-        )
+        .reindex(columns=range(24), fill_value=0)
     )
 
-    im = ax.imshow(
-        p.values,
-        aspect="auto",
-        cmap="Blues"
-    )
+    im = ax.imshow(p.values, aspect="auto", cmap="Greens")
 
-    ax.set_xticks(
-        range(24),
-        [f"{j:02d}" for j in range(24)]
-    )
-
-    ax.set_yticks(
-        range(len(p.index)),
-        p.index
-    )
-
+    ax.set_xticks(range(24), [f"{j:02d}" for j in range(24)])
+    ax.set_yticks(range(len(p.index)), p.index)
     ax.set_xlabel("Jam Transaksi")
     ax.set_ylabel("Hari")
 
-    cb = plt.colorbar(
-        im,
-        ax=ax,
-        fraction=0.035,
-        pad=0.03
-    )
-
-    cb.set_label(
-        "Jumlah Transaksi",
-        color=ABU
-    )
-
-    cb.ax.yaxis.set_tick_params(color=ABU)
-    plt.setp(cb.ax.get_yticklabels(), color=ABU)
-
+    cb = plt.colorbar(im, ax=ax, fraction=0.035, pad=0.03)
+    cb.set_label("Jumlah Transaksi", color=TEXT_MUTED)
+    cb.ax.yaxis.set_tick_params(color=TEXT_MUTED)
+    plt.setp(cb.ax.get_yticklabels(), color=TEXT_MUTED)
     ax.grid(False)
 
     judul(
         ax,
-        "Pola Transaksi berdasarkan Hari dan Jam",
-        "Warna semakin terang = transaksi semakin banyak"
+        "Pola Transaksi per Hari & Jam",
+        "Warna hijau lebih pekat menandakan transaksi lebih ramai"
     )
 
 
 # ============================================================
-# 8. KOMPONEN UI
+# 8. KOMPONEN UI (FINALLIO STYLE)
 # ============================================================
 
 def header_halaman(hal, filter_varian, filter_bulan):
+    nama_hal = hal.split("  ")[-1]
+    col_left, col_right = st.columns([3, 1.3])
 
-    st.markdown(
-        f"""
-        <div class="main-heading">Dashboard Penjualan Sampono</div>
-        <div class="sub-heading">
-            Business Intelligence · Sales Performance · 2026
-        </div>
-        <div class="section-card">
-            <span class="section-label">Halaman aktif</span>
-            <div style="font-size:17px;font-weight:700;margin-top:5px">
-                {hal}
+    with col_left:
+        st.markdown(
+            f"""
+            <div class="greeting-title">{nama_hal}</div>
+            <div class="greeting-sub">Ringkasan performa penjualan Sampono tahun 2026</div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col_right:
+        st.markdown(
+            f"""
+            <div style="text-align:right; padding-top:6px;">
+                <span class="top-bar-pill">
+                    📅 <b>{filter_bulan}</b> &nbsp;·&nbsp; 🏷️ <b>{filter_varian}</b>
+                </span>
             </div>
-            <div style="font-size:12px;color:#94A3B8;margin-top:6px">
-                Filter varian: {filter_varian}
-                &nbsp; | &nbsp;
-                Filter bulan: {filter_bulan}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
+            """,
+            unsafe_allow_html=True
+        )
+
+
+def kartu_kpi(m, df_filtered):
+    # Hitung pertumbuhan bulan terakhir vs bulan sebelumnya jika tersedia
+    bulanan = (
+        df_filtered.groupby("bulan", observed=True)["total_bayar"]
+        .sum()
+        .dropna()
     )
-
-
-def kartu_kpi(m):
+    bulanan = bulanan[bulanan > 0]
+    if len(bulanan) >= 2:
+        pct = ((bulanan.iloc[-1] - bulanan.iloc[-2]) / bulanan.iloc[-2]) * 100
+        badge_html = f'<span class="badge-up">{"↑" if pct >= 0 else "↓"} {abs(pct):.0f}%</span> vs bulan lalu'
+    else:
+        badge_html = '<span class="badge-neutral">Aktif</span> periode terpilih'
 
     cols = st.columns(4)
-
-    data = [
-        (
-            "TOTAL PENDAPATAN",
-            rp(m["Total Pendapatan"])
-        ),
-        (
-            "UNIT TERJUAL",
-            rb(m["Total Unit Terjual"])
-        ),
-        (
-            "JUMLAH TRANSAKSI",
-            rb(m["Jumlah Transaksi"])
-        ),
-        (
-            "RATA-RATA / TRANSAKSI",
-            rp(m["Rata-rata Nilai Transaksi"])
-        )
+    cards = [
+        ("Total Pendapatan", rp(m["Total Pendapatan"]), badge_html),
+        ("Unit Terjual", f"{rb(m['Total Unit Terjual'])} unit", '<span class="badge-up">↑ Terjual</span> total kuantitas'),
+        ("Jumlah Transaksi", f"{rb(m['Jumlah Transaksi'])}", '<span class="badge-neutral">Unik</span> ID transaksi'),
+        ("Rata-rata / Transaksi", rp(m["Rata-rata Nilai Transaksi"]), '<span class="badge-neutral">AOV</span> nilai per struk'),
     ]
 
-    for col, (label, value) in zip(cols, data):
+    for col, (title, val, footer) in zip(cols, cards):
         with col:
-            st.metric(label, value)
+            st.markdown(
+                f"""
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>{title}</span>
+                        <span class="kpi-info-icon">?</span>
+                    </div>
+                    <div class="kpi-value">{val}</div>
+                    <div class="kpi-footer">{footer}</div>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
 
 # ============================================================
@@ -947,119 +910,73 @@ def kartu_kpi(m):
 
 st.sidebar.markdown(
     """
-    <div style="padding:10px 0 18px 0">
-        <div style="font-size:25px;font-weight:800;color:#F8FAFC">
-            SAMPONO<span style="color:#60A5FA">.</span>
+    <div style="padding: 6px 4px 16px 4px; display:flex; align-items:center; gap:10px;">
+        <div style="width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg, #34D399, #059669); display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:17px;">
+            S
         </div>
-        <div style="font-size:11px;color:#94A3B8;letter-spacing:1px">
-            SALES ANALYTICS
+        <div>
+            <div style="font-size:18px; font-weight:700; color:#0F172A; line-height:1.1;">Sampono</div>
+            <div style="font-size:11px; color:#64748B;">Sales Analytics</div>
         </div>
     </div>
     """,
     unsafe_allow_html=True
 )
 
-with st.sidebar.expander(
-    "📁 Sumber Data",
-    expanded=False
-):
+with st.sidebar.expander("📁 Unggah Data CSV", expanded=False):
+    up_cik = st.file_uploader("CSV Cikarang (Transaksi)", type=["csv"], key="up_cik")
+    up_cmh = st.file_uploader("CSV Cimahi (Total Harian)", type=["csv"], key="up_cmh")
 
-    up_cik = st.file_uploader(
-        "CSV Cikarang (Transaksi)",
-        type=["csv"],
-        key="up_cik"
-    )
-
-    up_cmh = st.file_uploader(
-        "CSV Cimahi (Total Harian)",
-        type=["csv"],
-        key="up_cmh"
-    )
-
-
-# Data Cikarang
+# Load Data Cikarang
 b_cik = baca_sumber(up_cik, DEF_CIK)
 
 if b_cik is None:
     st.error(
         f"File {DEF_CIK} tidak ditemukan. "
-        "Simpan file di folder yang sama dengan app.py "
-        "atau unggah melalui sidebar."
+        "Simpan file di folder yang sama dengan app.py atau unggah melalui sidebar."
     )
     st.stop()
 
 try:
     df = bersihkan_cikarang(b_cik)
-
 except Exception as e:
     st.error(f"Data Cikarang tidak valid: {e}")
     st.stop()
 
-
-# Validasi data Cikarang
-if df.empty:
-    st.error("File Cikarang tidak memiliki baris data.")
+if df.empty or df["tanggal"].isna().all() or df["id_transaksi"].notna().sum() == 0:
+    st.error("Data Cikarang kosong atau format tanggal/ID tidak valid.")
     st.stop()
 
-if df["tanggal"].isna().all():
-    st.error("Semua tanggal Cikarang tidak valid.")
-    st.stop()
-
-if df["id_transaksi"].notna().sum() == 0:
-    st.error("Tidak ditemukan ID transaksi yang valid.")
-    st.stop()
-
-
-# Data Cimahi
+# Load Data Cimahi
 b_cmh = baca_sumber(up_cmh, DEF_CMH)
-
 cmh = None
-
 if b_cmh is not None:
     try:
         cmh = bersihkan_cimahi(b_cmh)
-    except Exception as e:
-        st.sidebar.error(f"Data Cimahi tidak valid: {e}")
+    except Exception:
+        cmh = None
 
 
 # ============================================================
 # 10. NAVIGASI DAN FILTER GLOBAL
 # ============================================================
 
-st.sidebar.markdown("---")
-
-st.sidebar.markdown("### Navigasi")
-
 if "halaman" not in st.session_state:
     st.session_state["halaman"] = HAL[0]
 
 st.sidebar.radio(
-    "Pilih halaman",
+    "Menu",
     HAL,
     key="halaman",
     label_visibility="collapsed"
 )
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("### Filter Global")
+st.sidebar.markdown("<div style='font-size:12px; font-weight:600; color:#64748B; margin-bottom:8px;'>FILTER DATA</div>", unsafe_allow_html=True)
 
-varian_tersedia = sorted(
-    df["varian"].dropna().astype(str).unique()
-)
-
-opsi_varian = ["Semua"] + varian_tersedia
-
-st.sidebar.selectbox(
-    "Varian Produk",
-    opsi_varian,
-    key="f_varian"
-)
-
-st.sidebar.selectbox(
-    "Bulan",
-    ["Semua"] + BULAN,
-    key="f_bulan"
-)
+varian_tersedia = sorted(df["varian"].dropna().astype(str).unique())
+st.sidebar.selectbox("Varian Produk", ["Semua"] + varian_tersedia, key="f_varian")
+st.sidebar.selectbox("Bulan", ["Semua"] + BULAN, key="f_bulan")
 
 
 def reset_filter():
@@ -1067,35 +984,11 @@ def reset_filter():
     st.session_state["f_bulan"] = "Semua"
 
 
-st.sidebar.button(
-    "↺ Reset Filter",
-    use_container_width=True,
-    on_click=reset_filter
-)
-
+st.sidebar.button("↺ Reset Filter", use_container_width=True, on_click=reset_filter)
 
 tanggal_akhir = df["tanggal"].max()
-
 st.sidebar.markdown("---")
-
-st.sidebar.caption(
-    f"Data transaksi terakhir: "
-    f"{tanggal_akhir:%d %B %Y}"
-)
-
-st.sidebar.caption(
-    f"Diperbarui: {datetime.now():%d-%m-%Y %H:%M}"
-)
-
-st.sidebar.markdown(
-    """
-    <div style="font-size:10px;color:#64748B;margin-top:20px">
-        SAMPONO SALES ANALYTICS<br>
-        Academic Dashboard · 2026
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.sidebar.caption(f"Update terakhir: {tanggal_akhir:%d %b %Y}")
 
 
 # ============================================================
@@ -1105,161 +998,75 @@ st.sidebar.markdown(
 d = df.copy()
 
 if st.session_state["f_varian"] != "Semua":
-    d = d[
-        d["varian"] == st.session_state["f_varian"]
-    ]
+    d = d[d["varian"] == st.session_state["f_varian"]]
 
 if st.session_state["f_bulan"] != "Semua":
-    d = d[
-        d["bulan"] == st.session_state["f_bulan"]
-    ]
-
+    d = d[d["bulan"] == st.session_state["f_bulan"]]
 
 hal = st.session_state["halaman"]
-
-header_halaman(
-    hal,
-    st.session_state["f_varian"],
-    st.session_state["f_bulan"]
-)
-
+header_halaman(hal, st.session_state["f_varian"], st.session_state["f_bulan"])
 m = ukuran(d)
 
-
-# Halaman selain lokasi membutuhkan data filter.
 if hal != HAL[3] and d.empty:
-
-    st.warning(
-        "Tidak ada data untuk kombinasi filter ini. "
-        "Silakan ubah filter atau tekan Reset Filter."
-    )
-
+    st.warning("Tidak ada data untuk kombinasi filter ini. Silakan tekan Reset Filter.")
     st.stop()
 
 
 # ============================================================
-# 12. HALAMAN 1 - RINGKASAN
+# 12. HALAMAN 1 - OVERVIEW
 # ============================================================
 
 if hal == HAL[0]:
 
-    st.markdown("### Ringkasan Performa")
+    kartu_kpi(m, d)
 
-    kartu_kpi(m)
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
-    st.markdown("---")
+    col_main, col_side = st.columns([1.65, 1], gap="medium")
 
-    fig, ax = plt.subplots(
-        figsize=(12, 4.5)
-    )
+    with col_main:
+        with st.container(border=True):
+            fig, ax = plt.subplots(figsize=(8.5, 4.3))
+            g_tren_bar(d, ax)
+            tampil(fig)
 
-    g_tren(d, ax)
-
-    tampil(fig)
-
-    st.markdown("---")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        st.markdown("#### Informasi Periode")
-
-        st.markdown(
-            f"""
-            <div class="section-card">
-                <div class="section-label">Periode transaksi</div>
-                <h3 style="margin-top:10px">
-                    {d["tanggal"].min():%d %b %Y}
-                    –
-                    {d["tanggal"].max():%d %b %Y}
-                </h3>
-                <div style="color:#94A3B8;font-size:12px">
-                    Berdasarkan data setelah filter
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    with col2:
-
-        st.markdown("#### Status Data")
-
-        tanggal_akhir_filter = d["tanggal"].max()
-
-        if periode_tidak_lengkap(tanggal_akhir_filter):
-
-            st.warning(
-                f"Bulan terakhir baru tercatat sampai "
-                f"{tanggal_akhir_filter.day} {tanggal_akhir_filter:%B}. "
-                "Jangan membandingkannya sebagai bulan penuh."
-            )
-
-        else:
-
-            st.success(
-                "Tanggal terakhir berada di akhir bulan."
-            )
+    with col_side:
+        with st.container(border=True):
+            fig, ax = plt.subplots(figsize=(5.5, 4.3))
+            g_donut_varian(d, ax)
+            tampil(fig)
 
 
 # ============================================================
-# 13. HALAMAN 2 - ANALISIS PRODUK
+# 13. HALAMAN 2 - PRODUK
 # ============================================================
 
 elif hal == HAL[1]:
 
-    st.markdown("### Analisis Performa Produk")
-
     metrik = st.radio(
-        "Pilih ukuran analisis",
+        "Ukuran analisis",
         ["Pendapatan", "Unit"],
         horizontal=True,
         key="metrik_bar"
     )
 
-    kolom = (
-        "total_bayar"
-        if metrik == "Pendapatan"
-        else "jumlah_unit"
-    )
+    kolom = "total_bayar" if metrik == "Pendapatan" else "jumlah_unit"
 
-    fig, ax = plt.subplots(
-        figsize=(11, 5)
-    )
-
-    s = g_batang(d, ax, kolom)
-
-    tampil(fig)
+    with st.container(border=True):
+        fig, ax = plt.subplots(figsize=(11, 4.8))
+        s = g_batang(d, ax, kolom)
+        tampil(fig)
 
     if not s.empty:
-
+        st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
         col1, col2 = st.columns(2)
-
         with col1:
-
-            st.markdown("#### Produk Teratas")
-
-            st.metric(
-                "Varian dengan performa tertinggi",
-                str(s.index[0])
-            )
-
+            st.metric("Varian Terlaris", str(s.index[0]))
         with col2:
-
-            st.markdown("#### Nilai Tertinggi")
-
             st.metric(
-                f"Total {metrik}",
-                rp(s.iloc[0])
-                if metrik == "Pendapatan"
-                else rb(s.iloc[0])
+                f"Total {metrik} Tertinggi",
+                rp(s.iloc[0]) if metrik == "Pendapatan" else f"{rb(s.iloc[0])} unit"
             )
-
-    st.caption(
-        "Warna produk konsisten pada setiap pembaruan. "
-        "Varian baru otomatis menggunakan warna netral."
-    )
 
 
 # ============================================================
@@ -1268,213 +1075,73 @@ elif hal == HAL[1]:
 
 elif hal == HAL[2]:
 
-    st.markdown("### Analisis Waktu & Distribusi")
-
-    c1, c2 = st.columns(2, gap="large")
+    c1, c2 = st.columns(2, gap="medium")
 
     with c1:
-
-        fig, ax = plt.subplots(
-            figsize=(7, 4.8)
-        )
-
-        g_hist(d, ax)
-
-        tampil(fig)
+        with st.container(border=True):
+            fig, ax = plt.subplots(figsize=(7, 4.8))
+            g_hist(d, ax)
+            tampil(fig)
 
     with c2:
-
-        fig, ax = plt.subplots(
-            figsize=(7, 4.8)
-        )
-
-        g_heat(d, ax)
-
-        tampil(fig)
-
-    st.markdown("---")
-
-    st.markdown("#### Kualitas Data Waktu")
-
-    tidak_valid_jam = int(
-        d["jam_int"].isna().sum()
-    )
-
-    tanggal_invalid = int(
-        d["tanggal"].isna().sum()
-    )
-
-    q1, q2, q3 = st.columns(3)
-
-    q1.metric(
-        "Jam Tidak Valid",
-        rb(tidak_valid_jam)
-    )
-
-    q2.metric(
-        "Tanggal Tidak Valid",
-        rb(tanggal_invalid)
-    )
-
-    q3.metric(
-        "Baris Data",
-        rb(len(d))
-    )
-
-    if tidak_valid_jam > 0 or tanggal_invalid > 0:
-
-        st.warning(
-            "Sebagian data waktu tidak valid dan tidak digunakan "
-            "pada visualisasi yang memerlukan informasi tersebut."
-        )
+        with st.container(border=True):
+            fig, ax = plt.subplots(figsize=(7, 4.8))
+            g_heat(d, ax)
+            tampil(fig)
 
 
 # ============================================================
-# 15. HALAMAN 4 - LOKASI CIKARANG VS CIMAHI
+# 15. HALAMAN 4 - CIKARANG VS CIMAHI (BERSIH TANPA ALERT BERTUMPUK)
 # ============================================================
 
 elif hal == HAL[3]:
 
-    st.markdown("### Perbandingan Dua Lokasi")
-
-    st.info(
-        "Cikarang berasal dari data transaksi yang diagregasi "
-        "menjadi harian. Cimahi berasal dari buku catatan total "
-        "harian. Filter varian dan bulan tidak berlaku di halaman ini. "
-        "Perbandingan utama dibatasi pada Juli–Agustus 2026."
-    )
-
-    # Agregasi harian Cikarang
     harian_cik = (
         df.dropna(subset=["tanggal"])
         .groupby("tanggal", as_index=False)["total_bayar"]
         .sum()
-        .rename(
-            columns={"total_bayar": "total_harian"}
-        )
+        .rename(columns={"total_bayar": "total_harian"})
     )
 
     harian_cik["bulan"] = (
         harian_cik["tanggal"]
         .dt.month
-        .map(
-            {
-                1: "Jan", 2: "Feb", 3: "Mar",
-                4: "Apr", 5: "Mei", 6: "Jun",
-                7: "Jul", 8: "Agu"
-            }
-        )
+        .map({
+            1: "Jan", 2: "Feb", 3: "Mar",
+            4: "Apr", 5: "Mei", 6: "Jun",
+            7: "Jul", 8: "Agu"
+        })
     )
 
-    # Uji agregasi harian
-    total_agregasi = harian_cik["total_harian"].sum()
-
-    total_transaksi = df["total_bayar"].sum()
-
-    if not np.isclose(
-        total_agregasi,
-        total_transaksi,
-        atol=1
-    ):
-
-        st.error(
-            "Rekonsiliasi agregasi harian Cikarang gagal."
-        )
-
-    else:
-
-        st.success(
-            "Agregasi harian Cikarang sesuai dengan total transaksi."
-        )
-
     if cmh is None:
-
-        st.warning(
-            "File Cimahi belum tersedia. "
-            "Unggah cimahi_harian.csv melalui sidebar."
-        )
-
+        st.info("File Cimahi belum tersedia. Unggah cimahi_harian.csv melalui sidebar.")
     else:
+        cm = cmh.dropna(subset=["tanggal", "total_harian"]).copy()
 
-        cm = cmh.dropna(
-            subset=["tanggal", "total_harian"]
-        ).copy()
-
-        terisi = len(cm)
-        total_hari = len(cmh)
-
-        if terisi == 0:
-
-            st.warning(
-                "Belum ada nilai total_harian Cimahi yang valid."
-            )
-
+        if len(cm) == 0:
+            st.info("Belum ada nilai total_harian Cimahi yang valid.")
         else:
-
-            if terisi < total_hari:
-
-                st.warning(
-                    f"Baru {terisi} dari {total_hari} baris "
-                    "Cimahi memiliki nilai yang valid. "
-                    "Hari kosong tidak dihitung nol."
-                )
-
-            n_ragu = int(
-                cmh["catatan_keraguan"].notna().sum()
-            )
-
-            if n_ragu:
-
-                st.caption(
-                    f"⚠️ {n_ragu} hari memiliki catatan keraguan "
-                    "dan perlu diverifikasi dari buku catatan."
-                )
-
-            akhir_c = cm["tanggal"].max()
-
-            parsial = periode_tidak_lengkap(akhir_c)
-
-            if parsial:
-
-                st.info(
-                    f"Data Cimahi terakhir sampai tanggal "
-                    f"{akhir_c.day} {akhir_c:%B}. "
-                    "Bulan terakhir belum lengkap."
-                )
-
-            # Gabungkan data
             gab = pd.concat(
                 [
-                    harian_cik.assign(
-                        lokasi="Cikarang"
-                    ),
-                    cm[
-                        [
-                            "tanggal",
-                            "total_harian",
-                            "bulan"
-                        ]
-                    ].assign(
-                        lokasi="Cimahi"
-                    )
+                    harian_cik.assign(lokasi="Cikarang"),
+                    cm[["tanggal", "total_harian", "bulan"]].assign(lokasi="Cimahi")
                 ],
                 ignore_index=True
             )
 
-            # Periode pembanding
-            irisan = gab[
-                gab["bulan"].isin(["Jul", "Agu"])
-            ].copy()
+            irisan = gab[gab["bulan"].isin(["Jul", "Agu"])].copy()
+            rata = irisan.groupby("lokasi")["total_harian"].mean()
 
-            rata = (
-                irisan.groupby("lokasi")["total_harian"]
-                .mean()
-            )
+            # Kartu KPI Perbandingan Singkat
+            k1, k2 = st.columns(2)
+            with k1:
+                st.metric("Rata-rata Harian Cikarang (Jul–Agu)", rp(rata.get("Cikarang", np.nan)))
+            with k2:
+                st.metric("Rata-rata Harian Cimahi (Jul–Agu)", rp(rata.get("Cimahi", np.nan)))
 
-            col1, col2 = st.columns(
-                [1, 1.5],
-                gap="large"
-            )
+            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+
+            col1, col2 = st.columns([1, 1.5], gap="medium")
 
             KOORD = {
                 "Cikarang": (-6.26, 107.15),
@@ -1482,422 +1149,115 @@ elif hal == HAL[3]:
             }
 
             with col1:
+                with st.container(border=True):
+                    fig, ax = plt.subplots(figsize=(5.5, 4.8))
 
-                fig, ax = plt.subplots(
-                    figsize=(5.5, 5)
-                )
+                    for lokasi, (lat, lon) in KOORD.items():
+                        if lokasi in rata.index:
+                            ukuran_bubble = max(rata[lokasi] / 4000, 80)
+                            ax.scatter(
+                                lon,
+                                lat,
+                                s=ukuran_bubble,
+                                color=PURPLE if lokasi == "Cimahi" else MINT,
+                                alpha=0.85,
+                                edgecolor=TEXT_MAIN,
+                                linewidth=1.2
+                            )
+                            ax.annotate(
+                                f"{lokasi}\n{rp(rata[lokasi])}/hari",
+                                (lon, lat),
+                                xytext=(12, -4),
+                                textcoords="offset points",
+                                fontsize=9,
+                                color=TEXT_MAIN,
+                                fontweight="bold"
+                            )
 
-                for lokasi, (lat, lon) in KOORD.items():
+                    ax.set_xlim(106.9, 107.8)
+                    ax.set_ylim(-7.1, -6.0)
+                    ax.set_xlabel("Longitude")
+                    ax.set_ylabel("Latitude")
+                    ax.grid(True, axis="both", color=GRID)
 
-                    if lokasi in rata.index:
-
-                        ukuran_bubble = max(
-                            rata[lokasi] / 4000,
-                            20
-                        )
-
-                        ax.scatter(
-                            lon,
-                            lat,
-                            s=ukuran_bubble,
-                            color=(
-                                JINGGA
-                                if lokasi == "Cimahi"
-                                else BIRU
-                            ),
-                            alpha=0.8,
-                            edgecolor=PUTIH,
-                            linewidth=1.2
-                        )
-
-                        ax.annotate(
-                            f"{lokasi}\n"
-                            f"{rp(rata[lokasi])}/hari",
-                            (lon, lat),
-                            xytext=(12, -4),
-                            textcoords="offset points",
-                            fontsize=9,
-                            color=PUTIH,
-                            fontweight="bold"
-                        )
-
-                ax.set_xlim(106.9, 107.9)
-                ax.set_ylim(-7.05, -6.1)
-                ax.set_aspect("equal")
-
-                ax.set_xlabel("Bujur")
-                ax.set_ylabel("Lintang")
-
-                judul(
-                    ax,
-                    "Lokasi dan Rata-rata Harian",
-                    "Ukuran lingkaran = rata-rata pendapatan Jul–Agu"
-                )
-
-                tampil(fig)
+                    judul(ax, "Sebaran Lokasi & Rata-rata", "Periode Jul–Agu 2026")
+                    tampil(fig)
 
             with col2:
+                with st.container(border=True):
+                    fig, ax = plt.subplots(figsize=(8, 4.8))
 
-                fig, ax = plt.subplots(
-                    figsize=(8, 5)
-                )
-
-                tr = (
-                    gab.groupby(
-                        ["lokasi", "bulan"]
-                    )["total_harian"]
-                    .mean()
-                    .unstack("lokasi")
-                    .reindex(URUT_BULAN)
-                )
-
-                if "Cikarang" in tr.columns:
-
-                    ax.plot(
-                        tr.index,
-                        tr["Cikarang"],
-                        color=BIRU,
-                        lw=2.5,
-                        marker="o",
-                        label="Cikarang"
+                    bulanan = (
+                        gab.groupby(["bulan", "lokasi"], as_index=False)["total_harian"]
+                        .sum()
                     )
 
-                if "Cimahi" in tr.columns:
-
-                    pts = tr["Cimahi"].dropna()
-
-                    ax.plot(
-                        pts.index,
-                        pts.values,
-                        color=JINGGA,
-                        lw=2.5,
-                        marker="o",
-                        linestyle="--" if parsial else "-",
-                        label="Cimahi (hari terisi)"
+                    piv = (
+                        bulanan.pivot(index="bulan", columns="lokasi", values="total_harian")
+                        .reindex(URUT_BULAN)
                     )
 
-                ax.axvspan(
-                    5.5,
-                    7.5,
-                    color=GRID,
-                    alpha=0.35
-                )
+                    x = np.arange(len(piv.index))
+                    width = 0.36
 
-                ax.yaxis.set_major_formatter(
-                    rupiah_formatter()
-                )
+                    if "Cikarang" in piv.columns:
+                        ax.bar(
+                            x - width / 2,
+                            piv["Cikarang"].fillna(0),
+                            width=width,
+                            color=MINT,
+                            label="Cikarang"
+                        )
 
-                ax.set_ylabel(
-                    "Rata-rata per Hari (Rp)"
-                )
+                    if "Cimahi" in piv.columns:
+                        ax.bar(
+                            x + width / 2,
+                            piv["Cimahi"].fillna(0),
+                            width=width,
+                            color=PURPLE,
+                            label="Cimahi"
+                        )
 
-                ax.legend(
-                    frameon=False
-                )
+                    ax.set_xticks(x)
+                    ax.set_xticklabels(piv.index)
+                    ax.yaxis.set_major_formatter(rupiah_formatter())
+                    ax.set_ylabel("Pendapatan Bulanan (Rp)")
+                    ax.spines["bottom"].set_color(BORDER)
+                    ax.legend(frameon=False, labelcolor=TEXT_MAIN)
 
-                judul(
-                    ax,
-                    "Tren Bulanan per Lokasi",
-                    "Area abu-abu = periode pembanding Juli–Agustus"
-                )
-
-                tampil(fig)
-
-            # Tabel ringkasan
-            st.markdown("---")
-
-            st.markdown(
-                "#### Ringkasan Perbandingan Harian"
-            )
-
-            ring = (
-                irisan.groupby(
-                    ["lokasi", "bulan"]
-                )["total_harian"]
-                .agg(
-                    hari_terisi="count",
-                    rata_per_hari="mean",
-                    total="sum"
-                )
-                .round(0)
-                .reset_index()
-            )
-
-            st.dataframe(
-                ring,
-                use_container_width=True,
-                hide_index=True
-            )
-
-            st.caption(
-                "Catatan: perbandingan menggunakan rata-rata "
-                "hari yang memiliki catatan valid, bukan total "
-                "bulanan mentah."
-            )
+                    judul(ax, "Perbandingan Pendapatan Bulanan", "Cikarang vs Cimahi (2026)")
+                    tampil(fig)
 
 
 # ============================================================
-# 16. HALAMAN 5 - REKONSILIASI DAN KAMUS METRIK
+# 16. HALAMAN 5 - KAMUS & REKONSILIASI
 # ============================================================
 
 elif hal == HAL[4]:
 
-    st.markdown("### Uji Rekonsiliasi Data")
+    with st.container(border=True):
+        st.markdown("#### Kamus Metrik Bisnis")
+        st.dataframe(KAMUS, use_container_width=True, hide_index=True)
 
-    st.write(
-        "Memastikan nilai pendapatan dari KPI, grafik tren, "
-        "dan grafik produk menghasilkan total yang konsisten."
-    )
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    st.markdown("#### Uji Rekonsiliasi & Kelengkapan Data")
 
-    v_kpi = m["Total Pendapatan"]
-
-    v_tren = (
-        d.groupby(
-            "bulan",
-            observed=True
-        )["total_bayar"]
-        .sum()
+    harian_cik = (
+        df.dropna(subset=["tanggal"])
+        .groupby("tanggal", as_index=False)["total_bayar"]
         .sum()
     )
 
-    v_bar = (
-        d.groupby(
-            "varian",
-            observed=True
-        )["total_bayar"]
-        .sum()
-        .sum()
-    )
+    selisih = abs(harian_cik["total_bayar"].sum() - df["total_bayar"].sum())
 
-    hasil = pd.DataFrame({
-        "Visual": [
-            "Kartu KPI",
-            "Grafik Tren",
-            "Bar Chart Produk"
-        ],
-        "Total Pendapatan (Rp)": [
-            v_kpi,
-            v_tren,
-            v_bar
-        ]
-    })
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Selisih Agregasi Cikarang", rp(selisih))
 
-    hasil["Sama dengan KPI?"] = np.where(
-        np.isclose(
-            hasil["Total Pendapatan (Rp)"],
-            v_kpi
-        ),
-        "YA",
-        "TIDAK"
-    )
-
-    st.dataframe(
-        hasil,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    if (
-        hasil["Sama dengan KPI?"] == "YA"
-    ).all():
-
-        st.success(
-            "✓ Rekonsiliasi lolos. "
-            "Ketiga visual menghasilkan nilai identik."
-        )
-
+    if cmh is not None:
+        cm_valid = cmh.dropna(subset=["tanggal", "total_harian"])
+        n_ragu = int(cmh["catatan_keraguan"].notna().sum())
+        c2.metric("Baris Valid Cimahi", f"{len(cm_valid)} / {len(cmh)} hari")
+        c3.metric("Catatan Keraguan Cimahi", f"{n_ragu} hari")
     else:
-
-        st.error(
-            "Rekonsiliasi gagal. "
-            "Periksa kategori yang kosong atau nilai yang tidak valid."
-        )
-
-    st.markdown("---")
-
-    # Pembanding laporan UTS
-    if (
-        st.session_state["f_varian"] == "Semua"
-        and st.session_state["f_bulan"] == "Semua"
-    ):
-
-        target = 361669500
-
-        cocok = np.isclose(
-            v_kpi,
-            target,
-            atol=0.5
-        )
-
-        st.markdown("#### Pembanding Laporan UTS")
-
-        st.metric(
-            "Target Pendapatan",
-            rp(target)
-        )
-
-        st.metric(
-            "Pendapatan Aktual",
-            rp(v_kpi)
-        )
-
-        if cocok:
-            st.success("Pendapatan sesuai dengan laporan UTS.")
-        else:
-            st.warning(
-                f"Selisih dengan laporan UTS: "
-                f"{rp(v_kpi - target)}"
-            )
-
-    else:
-
-        st.caption(
-            "Pembanding laporan UTS hanya berlaku saat "
-            "semua filter berada pada kondisi default."
-        )
-
-    # Kamus metrik
-    st.markdown("---")
-
-    st.markdown("### Kamus Metrik")
-
-    st.dataframe(
-        KAMUS,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.download_button(
-        "⬇ Unduh Kamus Metrik (CSV)",
-        data=KAMUS.to_csv(
-            index=False
-        ).encode("utf-8-sig"),
-        file_name="kamus_metrik_sampono.csv",
-        mime="text/csv"
-    )
-
-    # Kasus tepi
-    st.markdown("---")
-
-    st.markdown("### Pengujian Enam Kasus Tepi")
-
-    baru = sorted(
-        set(df["varian"].dropna().astype(str))
-        - set(PETA_WARNA)
-    )
-
-    jumlah_ekstrem = int(
-        (
-            df["total_bayar"]
-            > df["total_bayar"].quantile(0.99)
-        ).sum()
-    )
-
-    tgl_akhir = df["tanggal"].max()
-
-    status_periode = (
-        "Ada: bulan terakhir belum lengkap"
-        if periode_tidak_lengkap(tgl_akhir)
-        else "Tanggal terakhir akhir bulan"
-    )
-
-    kasus = pd.DataFrame({
-
-        "Kasus": [
-            "1. Filter tanpa hasil",
-            "2. Pembagian nol",
-            "3. Nilai ekstrem",
-            "4. Periode belum lengkap",
-            "5. Kategori baru",
-            "6. Data terlambat"
-        ],
-
-        "Penanganan": [
-            "Peringatan dan tombol reset filter",
-            "Rata-rata kosong jika transaksi nol",
-            "Histogram dibatasi persentil 99",
-            "Peringatan periode parsial",
-            "Warna netral untuk varian baru",
-            "Timestamp pembaruan data"
-        ],
-
-        "Status": [
-            "Aktif",
-            "Aktif",
-            f"{jumlah_ekstrem} transaksi di atas P99",
-            status_periode,
-            (
-                "Varian baru: " + ", ".join(baru)
-                if baru
-                else "Tidak ada varian baru"
-            ),
-            "Aktif"
-        ]
-    })
-
-    st.dataframe(
-        kasus,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    # Kualitas data
-    st.markdown("---")
-
-    st.markdown("### Ringkasan Kualitas Data")
-
-    kualitas = pd.DataFrame({
-        "Pemeriksaan": [
-            "Tanggal kosong / tidak valid",
-            "ID transaksi kosong",
-            "Total bayar kosong",
-            "Jumlah unit kosong",
-            "Jam tidak valid",
-            "Varian kosong"
-        ],
-
-        "Jumlah": [
-            df["tanggal"].isna().sum(),
-            df["id_transaksi"].isna().sum(),
-            df["total_bayar"].isna().sum(),
-            df["jumlah_unit"].isna().sum(),
-            df["jam_int"].isna().sum(),
-            df["varian"].isna().sum()
-        ]
-    })
-
-    st.dataframe(
-        kualitas,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.caption(
-        "Nilai yang tidak valid ditampilkan sebagai temuan "
-        "kualitas data dan tidak otomatis diubah menjadi nol."
-    )
-
-
-# ============================================================
-# 17. FOOTER
-# ============================================================
-
-st.markdown("---")
-
-st.markdown(
-    """
-    <div style="
-        text-align:center;
-        padding:10px;
-        color:#64748B;
-        font-size:11px;
-    ">
-        <b style="color:#94A3B8">SAMPONO SALES ANALYTICS</b>
-        <br>
-        Modern Dark Dashboard · 2026
-        <br>
-        Data Analytics & Business Intelligence
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+        c2.metric("Baris Valid Cimahi", "Belum diunggah")
+        c3.metric("Catatan Keraguan Cimahi", "-")
