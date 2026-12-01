@@ -1218,37 +1218,3 @@ elif hal == HAL[3]:
 
                     judul(ax, "Perbandingan Pendapatan Bulanan", "Cikarang vs Cimahi (2026)")
                     tampil(fig)
-
-
-# ============================================================
-# 16. HALAMAN 5 - KAMUS & REKONSILIASI
-# ============================================================
-
-elif hal == HAL[4]:
-
-    with st.container(border=True):
-        st.markdown("#### Kamus Metrik Bisnis")
-        st.dataframe(KAMUS, use_container_width=True, hide_index=True)
-
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-    st.markdown("#### Uji Rekonsiliasi & Kelengkapan Data")
-
-    harian_cik = (
-        df.dropna(subset=["tanggal"])
-        .groupby("tanggal", as_index=False)["total_bayar"]
-        .sum()
-    )
-
-    selisih = abs(harian_cik["total_bayar"].sum() - df["total_bayar"].sum())
-
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Selisih Agregasi Cikarang", rp(selisih))
-
-    if cmh is not None:
-        cm_valid = cmh.dropna(subset=["tanggal", "total_harian"])
-        n_ragu = int(cmh["catatan_keraguan"].notna().sum())
-        c2.metric("Baris Valid Cimahi", f"{len(cm_valid)} / {len(cmh)} hari")
-        c3.metric("Catatan Keraguan Cimahi", f"{n_ragu} hari")
-    else:
-        c2.metric("Baris Valid Cimahi", "Belum diunggah")
-        c3.metric("Catatan Keraguan Cimahi", "-")
