@@ -100,7 +100,7 @@ st.markdown("""
         pointer-events: auto;
     }
 
-    /* Ruang atas yang cukup agar judul "Overview" terlihat penuh */
+    /* Ruang atas yang cukup agar judul halaman terlihat penuh */
     .block-container {
         padding-top: 3.4rem !important;
         padding-bottom: 3rem;
@@ -117,41 +117,34 @@ st.markdown("""
         color: #334155;
     }
 
-    /* Sembunyikan lingkaran radio button di semua versi Streamlit */
-    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"],
-    [data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-of-type {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-    }
-
-    /* Menu Sidebar Clean Pill */
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-        gap: 4px;
-    }
-
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
-        background: transparent;
-        border-radius: 10px;
+    /* Styling tombol navigasi sidebar */
+    [data-testid="stSidebar"] div.stButton > button {
+        justify-content: flex-start !important;
+        text-align: left !important;
+        border-radius: 10px !important;
         padding: 10px 14px !important;
-        margin: 0 !important;
-        width: 100%;
-        font-size: 14px;
-        font-weight: 500;
-        color: #475569 !important;
-        cursor: pointer;
+        font-size: 14px !important;
+        box-shadow: none !important;
         transition: all 0.15s ease;
     }
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
-        background: #F1F5F9;
+    [data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
+        background: transparent !important;
+        border: none !important;
+        color: #475569 !important;
+        font-weight: 500 !important;
+    }
+
+    [data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
+        background: #F1F5F9 !important;
         color: #0F172A !important;
     }
 
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
-        background: #EEF2F6;
+    [data-testid="stSidebar"] div.stButton > button[kind="primary"] {
+        background: #EEF2F6 !important;
+        border: none !important;
         color: #0F172A !important;
-        font-weight: 600;
+        font-weight: 600 !important;
     }
 
     /* Tipografi */
@@ -175,7 +168,7 @@ st.markdown("""
         margin-bottom: 22px;
     }
 
-    /* Kartu KPI ala Finallio */
+    /* Kartu KPI */
     .kpi-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
@@ -208,7 +201,6 @@ st.markdown("""
         flex-shrink: 0;
     }
 
-    /* Ukuran font responsif & satu baris agar Rp361.669.500 tidak patah */
     .kpi-value {
         font-size: clamp(18px, 1.55vw, 22px);
         font-weight: 700;
@@ -277,20 +269,6 @@ st.markdown("""
         font-weight: 700;
     }
 
-    div.stButton > button {
-        border-radius: 10px;
-        border: 1px solid #E2E8F0;
-        background: #FFFFFF;
-        color: #0F172A;
-        font-weight: 500;
-        font-size: 13px;
-    }
-
-    div.stButton > button:hover {
-        border-color: #CBD5E1;
-        background: #F8FAFC;
-    }
-
     div[data-baseweb="select"] > div {
         background: #FFFFFF;
         border-color: #E2E8F0;
@@ -307,6 +285,8 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
+
 # ============================================================
 # 3. KONSTANTA DAN KAMUS DATA
 # ============================================================
@@ -611,7 +591,6 @@ def ukuran(d):
 # ============================================================
 
 def g_tren_bar(d, ax):
-    """Grafik batang bulanan dengan gaya kapsul mint seperti Finallio."""
     b = (
         d.groupby("bulan", observed=True)["total_bayar"]
         .sum()
@@ -633,7 +612,6 @@ def g_tren_bar(d, ax):
         zorder=3
     )
 
-    # Highlight bulan tertinggi dengan ungu/aksen
     idx_max = int(np.argmax(b.values))
     bars[idx_max].set_color(MINT_DARK)
 
@@ -664,7 +642,6 @@ def g_tren_bar(d, ax):
 
 
 def g_donut_varian(d, ax):
-    """Grafik Donut breakdown produk ala Expense Breakdown di Finallio."""
     s = (
         d.groupby("varian", observed=True)["total_bayar"]
         .sum()
@@ -840,7 +817,7 @@ def g_heat(d, ax):
 
 
 # ============================================================
-# 8. KOMPONEN UI (FINALLIO STYLE)
+# 8. KOMPONEN UI
 # ============================================================
 
 def header_halaman(hal, filter_varian, filter_bulan):
@@ -870,7 +847,6 @@ def header_halaman(hal, filter_varian, filter_bulan):
 
 
 def kartu_kpi(m, df_filtered):
-    # Hitung pertumbuhan bulan terakhir vs bulan sebelumnya jika tersedia
     bulanan = (
         df_filtered.groupby("bulan", observed=True)["total_bayar"]
         .sum()
@@ -962,21 +938,28 @@ if b_cmh is not None:
 
 
 # ============================================================
-# 10. NAVIGASI DAN FILTER GLOBAL
+# 10. NAVIGASI DAN FILTER GLOBAL (MENGGUNAKAN ST.BUTTON)
 # ============================================================
 
 if "halaman" not in st.session_state:
     st.session_state["halaman"] = HAL[0]
 
-st.sidebar.radio(
-    "Menu",
-    HAL,
-    key="halaman",
-    label_visibility="collapsed"
-)
+for item in HAL:
+    aktif = st.session_state["halaman"] == item
+    if st.sidebar.button(
+        item,
+        key=f"nav_{item}",
+        use_container_width=True,
+        type="primary" if aktif else "secondary"
+    ):
+        st.session_state["halaman"] = item
+        st.rerun()
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("<div style='font-size:12px; font-weight:600; color:#64748B; margin-bottom:8px;'>FILTER DATA</div>", unsafe_allow_html=True)
+st.sidebar.markdown(
+    "<div style='font-size:12px; font-weight:600; color:#64748B; margin-bottom:8px;'>FILTER DATA</div>",
+    unsafe_allow_html=True
+)
 
 varian_tersedia = sorted(df["varian"].dropna().astype(str).unique())
 st.sidebar.selectbox("Varian Produk", ["Semua"] + varian_tersedia, key="f_varian")
@@ -988,7 +971,12 @@ def reset_filter():
     st.session_state["f_bulan"] = "Semua"
 
 
-st.sidebar.button("↺ Reset Filter", use_container_width=True, on_click=reset_filter)
+st.sidebar.button(
+    "↺ Reset Filter",
+    key="btn_reset_filter",
+    use_container_width=True,
+    on_click=reset_filter
+)
 
 tanggal_akhir = df["tanggal"].max()
 st.sidebar.markdown("---")
@@ -1095,7 +1083,7 @@ elif hal == HAL[2]:
 
 
 # ============================================================
-# 15. HALAMAN 4 - CIKARANG VS CIMAHI (BERSIH TANPA ALERT BERTUMPUK)
+# 15. HALAMAN 4 - CIKARANG VS CIMAHI
 # ============================================================
 
 elif hal == HAL[3]:
@@ -1136,7 +1124,6 @@ elif hal == HAL[3]:
             irisan = gab[gab["bulan"].isin(["Jul", "Agu"])].copy()
             rata = irisan.groupby("lokasi")["total_harian"].mean()
 
-            # Kartu KPI Perbandingan Singkat
             k1, k2 = st.columns(2)
             with k1:
                 st.metric("Rata-rata Harian Cikarang (Jul–Agu)", rp(rata.get("Cikarang", np.nan)))
