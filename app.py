@@ -91,9 +91,20 @@ st.markdown("""
         color: #0F172A;
     }
 
+    /* Buat header bawaan transparan agar tidak menutupi judul */
     [data-testid="stHeader"] {
-        background: rgba(255, 255, 255, 0.9);
-        border-bottom: 1px solid #F1F5F9;
+        background: transparent;
+        pointer-events: none;
+    }
+    [data-testid="stHeader"] * {
+        pointer-events: auto;
+    }
+
+    /* Ruang atas yang cukup agar judul "Overview" terlihat penuh */
+    .block-container {
+        padding-top: 3.4rem !important;
+        padding-bottom: 3rem;
+        max-width: 1440px;
     }
 
     /* Sidebar */
@@ -106,21 +117,29 @@ st.markdown("""
         color: #334155;
     }
 
-    /* Sembunyikan lingkaran radio button di sidebar */
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
-        display: none;
+    /* Sembunyikan lingkaran radio button di semua versi Streamlit */
+    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"],
+    [data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-of-type {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
     }
 
     /* Menu Sidebar Clean Pill */
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
+        gap: 4px;
+    }
+
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
         background: transparent;
         border-radius: 10px;
         padding: 10px 14px !important;
-        margin-bottom: 4px;
+        margin: 0 !important;
         width: 100%;
         font-size: 14px;
         font-weight: 500;
         color: #475569 !important;
+        cursor: pointer;
         transition: all 0.15s ease;
     }
 
@@ -142,10 +161,11 @@ st.markdown("""
     }
 
     .greeting-title {
-        font-size: 26px;
+        font-size: 28px;
         font-weight: 700;
         color: #0F172A;
-        margin-bottom: 2px;
+        line-height: 1.2;
+        margin-bottom: 4px;
         letter-spacing: -0.5px;
     }
 
@@ -160,7 +180,7 @@ st.markdown("""
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-radius: 14px;
-        padding: 18px 20px;
+        padding: 16px 18px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         height: 100%;
     }
@@ -185,14 +205,17 @@ st.markdown("""
         border: 1px solid #CBD5E1;
         color: #94A3B8;
         font-size: 10px;
+        flex-shrink: 0;
     }
 
+    /* Ukuran font responsif & satu baris agar Rp361.669.500 tidak patah */
     .kpi-value {
-        font-size: 24px;
+        font-size: clamp(18px, 1.55vw, 22px);
         font-weight: 700;
         color: #0F172A;
         letter-spacing: -0.5px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+        white-space: nowrap;
     }
 
     .kpi-footer {
@@ -221,16 +244,6 @@ st.markdown("""
         font-size: 11px;
     }
 
-    /* Section Card / Chart Wrapper */
-    .chart-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
-        padding: 20px 22px;
-        margin-top: 16px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
-    }
-
     .top-bar-pill {
         display: inline-flex;
         align-items: center;
@@ -244,7 +257,6 @@ st.markdown("""
         margin-bottom: 16px;
     }
 
-    /* Streamlit native components override */
     [data-testid="stMetric"] {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
@@ -261,7 +273,7 @@ st.markdown("""
 
     [data-testid="stMetricValue"] {
         color: #0F172A !important;
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 700;
     }
 
@@ -285,12 +297,6 @@ st.markdown("""
         border-radius: 10px;
     }
 
-    .block-container {
-        padding-top: 1.8rem;
-        padding-bottom: 3rem;
-        max-width: 1440px;
-    }
-
     hr {
         border-color: #F1F5F9;
         margin: 1.2rem 0;
@@ -301,8 +307,6 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
-
 # ============================================================
 # 3. KONSTANTA DAN KAMUS DATA
 # ============================================================
